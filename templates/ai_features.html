@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Resume Features</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            background: #f4f7fc;
+
+            color: #1f2937;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+
+            background: #ffffff;
+
+            padding: 20px 40px;
+
+            box-shadow:
+                0 2px 10px
+                rgba(0,0,0,0.08);
+
+        }
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            color: #23408e;
+        }
+
+        .container {
+
+            max-width: 1100px;
+
+            margin: 40px auto;
+
+            padding: 20px;
+        }
+
+        .title {
+
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+        .title h1 {
+
+            color: #23408e;
+
+            font-size: 36px;
+
+            margin-bottom: 10px;
+        }
+
+        .card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+
+            color: #23408e;
+
+            margin-top: 0;
+        }
+
+        .score {
+
+            font-size: 48px;
+
+            font-weight: bold;
+
+            color: #2864e8;
+        }
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .skill {
+
+            padding: 9px 14px;
+
+            border-radius: 20px;
+
+            background: #e7f0ff;
+
+            color: #23408e;
+
+            font-weight: bold;
+        }
+
+        .matched {
+
+            background: #dff7e8;
+
+            color: #20743a;
+        }
+
+        .missing {
+
+            background: #ffe2e2;
+
+            color: #b42318;
+        }
+
+        .recommendation {
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            background: #fff8e5;
+
+            border-left: 5px solid #f5a623;
+
+            border-radius: 8px;
+        }
+
+        .suggestion {
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            background: #eef5ff;
+
+            border-left: 5px solid #2864e8;
+
+            border-radius: 8px;
+        }
+
+        .job {
+
+            border: 1px solid #dce3ef;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin: 15px 0;
+        }
+
+        .job h3 {
+
+            color: #23408e;
+        }
+
+        .job-score {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            color: #2d9b4e;
+        }
+
+        .question {
+
+            padding: 15px;
+
+            margin: 10px 0;
+
+            background: #f6f8fc;
+
+            border-radius: 10px;
+
+            border-left: 4px solid #23408e;
+        }
+
+        .back {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 12px 20px;
+
+            background: #2864e8;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🤖 AI Resume ATS Analyzer
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+
+    <div class="title">
+
+        <h1>
+
+            🧠 AI Resume Analysis
+
+        </h1>
+
+        <p>
+
+            Advanced AI-powered resume and job analysis
+
+        </p>
+
+    </div>
+    <!-- =====================================================
+     AI FEATURES INPUT
+     ===================================================== -->
+
+<div class="card">
+
+    <h2>
+        🚀 Analyze Resume with AI
+    </h2>
+
+    <form
+        method="POST"
+        action="/ai-features"
+    >
+
+        <label>
+            <strong>Job Title</strong>
+        </label>
+
+        <input
+            type="text"
+            name="job_title"
+            placeholder="Example: Python Developer"
+            required
+            style="
+                width:100%;
+                padding:14px;
+                margin:10px 0 20px 0;
+                border:1px solid #dce3ef;
+                border-radius:8px;
+                font-size:16px;
+            "
+        >
+
+        <label>
+            <strong>Job Description</strong>
+        </label>
+
+        <textarea
+            name="job_description"
+            rows="10"
+            placeholder="Paste the job description here..."
+            required
+            style="
+                width:100%;
+                padding:14px;
+                margin-top:10px;
+                border:1px solid #dce3ef;
+                border-radius:8px;
+                font-size:16px;
+                resize:vertical;
+            "
+        ></textarea>
+
+        <button
+            type="submit"
+            style="
+                margin-top:20px;
+                padding:14px 25px;
+                background:#2864e8;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-size:16px;
+                cursor:pointer;
+            "
+        >
+            🤖 Analyze with AI
+        </button>
+
+    </form>
+
+</div>
+
+
+    <!-- =====================================================
+         1. SKILL GAP ANALYSIS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+
+            📊 Skill Gap Analysis
+
+        </h2>
+
+        <div class="score">
+
+            {{ skill_analysis.matching_percentage }}%
+
+        </div>
+
+        <p>
+
+            Skills Matching Percentage
+
+        </p>
+
+
+        <h3>
+
+            ✅ Matched Skills
+
+        </h3>
+
+        <div class="skills">
+
+            {% for skill in skill_analysis.matched_skills %}
+
+                <span class="skill matched">
+
+                    ✓ {{ skill }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <h3>
+
+            ❌ Missing Skills
+
+        </h3>
+
+        <div class="skills">
+
+            {% for skill in skill_analysis.missing_skills %}
+
+                <span class="skill missing">
+
+                    ✗ {{ skill }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         2. JOB MATCHING
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+
+            💼 AI-Based Job Matching
+
+        </h2>
+
+        {% for job in job_matches %}
+
+            <div class="job">
+
+                <h3>
+
+                    {{ loop.index }}. {{ job.title }}
+
+                </h3>
+
+                <p>
+
+                    <strong>Match Score:</strong>
+
+                    <span class="job-score">
+
+                        {{ job.match_score }}%
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    <strong>Semantic Similarity:</strong>
+
+                    {{ job.semantic_similarity }}%
+
+                </p>
+
+                <p>
+
+                    <strong>Skill Match:</strong>
+
+                    {{ job.skill_match }}%
+
+                </p>
+
+                <div class="skills">
+
+                    {% for skill in job.matched_skills %}
+
+                        <span class="skill matched">
+
+                            ✓ {{ skill }}
+
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         3. SKILL RECOMMENDATIONS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+
+            🎯 Skill Recommendations
+
+        </h2>
+
+        {% for item in recommendations %}
+
+            <div class="recommendation">
+
+                💡 {{ item.message }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         4. AI RESUME SUGGESTIONS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+
+            🤖 AI Resume Suggestions
+
+        </h2>
+
+        {% for suggestion in suggestions %}
+
+            <div class="suggestion">
+
+                💡 {{ suggestion }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         5. INTERVIEW QUESTIONS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+
+            🎤 Interview  Expected Questions
+
+        </h2>
+
+        <p>
+
+            Questions generated based on:
+
+            <strong>{{ job_title }}</strong>
+
+        </p>
+
+
+        {% for question in interview_questions %}
+
+            <div class="question">
+
+                <strong>
+
+                    Question {{ loop.index }}:
+
+                </strong>
+
+                {{ question }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <a
+        href="/dashboard"
+        class="back"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

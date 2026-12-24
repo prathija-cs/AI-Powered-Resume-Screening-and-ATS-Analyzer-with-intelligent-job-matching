@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard - AI Resume ATS Analyzer</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #243447,
+                    #121921 55%
+                );
+
+            color: white;
+
+            font-family:
+                Arial,
+                sans-serif;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 40px;
+
+            background:
+                rgba(27, 37, 48, 0.95);
+
+            border-bottom:
+                1px solid #344454;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.25);
+        }
+
+
+        .logo {
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        .logout {
+
+            color: #e06952;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            padding: 10px 18px;
+
+            border:
+                1px solid
+                #e06952;
+
+            border-radius: 8px;
+
+            transition: 0.3s;
+        }
+
+
+        .logout:hover {
+
+            background: #e06952;
+
+            color: white;
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin: 50px auto;
+
+            padding-bottom: 50px;
+        }
+
+
+        /* =========================
+           WELCOME
+        ========================= */
+
+        .welcome {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+
+        .welcome h1 {
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .welcome p {
+
+            color: #aaa;
+
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .card {
+
+            background:
+                rgba(27, 37, 48, 0.95);
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            margin-bottom: 30px;
+
+            border:
+                1px solid
+                #344454;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.25);
+        }
+
+
+        .card h2 {
+
+            margin-top: 0;
+
+            font-size: 25px;
+        }
+
+
+        .card p {
+
+            color: #999;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           UPLOAD
+        ========================= */
+
+        .upload-area {
+
+            border:
+                2px dashed
+                #555;
+
+            border-radius: 15px;
+
+            padding: 40px 20px;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            transition: 0.3s;
+        }
+
+
+        .upload-area:hover {
+
+            border-color: #e06952;
+
+            background:
+                rgba(224, 105, 82, 0.05);
+        }
+
+
+        .upload-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 15px;
+        }
+
+
+        #resume {
+
+            display: none;
+        }
+
+
+        .choose-button {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding:
+                13px 25px;
+
+            background:
+                #e06952;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .choose-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 5px 15px
+                rgba(224, 105, 82, 0.35);
+        }
+
+
+        #file-name {
+
+            margin-top: 15px;
+
+            color: #e06952;
+
+            font-weight: bold;
+        }
+
+
+        .upload-submit {
+
+            margin-top: 20px;
+
+            padding:
+                13px 30px;
+
+            background:
+                #34495e;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            transition: 0.3s;
+        }
+
+
+        .upload-submit:hover {
+
+            background:
+                #45627d;
+        }
+
+
+        /* =========================
+           JOB DESCRIPTION
+        ========================= */
+
+        .job-box textarea {
+
+            width: 100%;
+
+            min-height: 250px;
+
+            padding: 18px;
+
+            margin-top: 15px;
+
+            background:
+                #121921;
+
+            color: white;
+
+            border:
+                1px solid
+                #444;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+
+            font-family: Arial, sans-serif;
+
+            resize: vertical;
+        }
+
+
+        .job-box textarea:focus {
+
+            outline: none;
+
+            border-color:
+                #e06952;
+
+            box-shadow:
+                0 0 10px
+                rgba(224, 105, 82, 0.2);
+        }
+
+
+        .analyze-button {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e06952,
+                    #c94f38
+                );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .analyze-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(224, 105, 82, 0.3);
+        }
+
+
+        /* =========================
+           INFO
+        ========================= */
+
+        .info {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-top: 30px;
+        }
+
+
+        .info-box {
+
+            background:
+                rgba(27, 37, 48, 0.8);
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            border:
+                1px solid
+                #344454;
+        }
+
+
+        .info-box .icon {
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .info-box h3 {
+
+            margin: 5px 0;
+
+            font-size: 17px;
+        }
+
+
+        .info-box p {
+
+            font-size: 13px;
+
+            color: #888;
+
+            margin: 0;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 20px;
+            }
+
+
+            .logo {
+
+                font-size: 17px;
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                margin-top: 30px;
+            }
+
+
+            .welcome h1 {
+
+                font-size: 28px;
+            }
+
+
+            .card {
+
+                padding: 25px 20px;
+            }
+
+
+            .info {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🤖 AI Resume ATS Analyzer
+
+    </div>
+
+
+    <a
+        href="{{ url_for('logout') }}"
+        class="logout"
+    >
+
+        Logout
+
+    </a>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+
+            Welcome, {{ username }} 👋
+
+        </h1>
+
+
+        <p>
+
+            Analyze your resume and improve your ATS score.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         UPLOAD RESUME
+    ========================== -->
+
+    <div class="card">
+
+        <h2>
+
+            📄 Upload Your Resume
+
+        </h2>
+
+
+        <p>
+
+            Upload your PDF resume before starting the ATS analysis.
+
+        </p>
+
+
+        <div class="upload-area">
+
+
+            <div class="upload-icon">
+
+                📄
+
+            </div>
+
+
+            <p>
+
+                Select your PDF resume
+
+            </p>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('upload_resume') }}"
+                enctype="multipart/form-data"
+            >
+
+
+                <label
+                    for="resume"
+                    class="choose-button"
+                >
+
+                    Choose Resume
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                >
+
+
+                <div id="file-name">
+
+                    No file selected
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="upload-submit"
+                >
+
+                    ⬆ Upload Resume
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         JOB DESCRIPTION
+    ========================== -->
+
+    <div class="card job-box">
+
+        <h2>
+
+            💼 Job Description
+
+        </h2>
+
+
+        <p>
+
+            Paste the job description of the position you want to apply for.
+
+        </p>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('analyze_resume') }}"
+        >
+
+
+            <textarea
+                name="job_description"
+                placeholder="Example:
+
+We are looking for a Python Developer with experience in SQL, Flask, HTML, CSS, JavaScript, Git and web development.
+
+Paste the complete job description here..."
+                required
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="analyze-button"
+            >
+
+                🤖 Analyze My Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <div class="info">
+
+
+        <div class="info-box">
+
+            <div class="icon">
+
+                🎯
+
+            </div>
+
+
+            <h3>
+
+                ATS Score
+
+            </h3>
+
+
+            <p>
+
+                Check how well your resume matches the job.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-box">
+
+            <div class="icon">
+
+                ✅
+
+            </div>
+
+
+            <h3>
+
+                Matched Skills
+
+            </h3>
+
+
+            <p>
+
+                Find skills already present in your resume.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-box">
+
+            <div class="icon">
+
+                💡
+
+            </div>
+
+
+            <h3>
+
+                Improvement Tips
+
+            </h3>
+
+
+            <p>
+
+                Get suggestions to improve your resume.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    const resumeInput =
+        document.getElementById("resume");
+
+    const fileName =
+        document.getElementById("file-name");
+
+
+    resumeInput.addEventListener(
+        "change",
+        function () {
+
+            if (this.files.length > 0) {
+
+                fileName.textContent =
+                    "Selected: " +
+                    this.files[0].name;
+
+            } else {
+
+                fileName.textContent =
+                    "No file selected";
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

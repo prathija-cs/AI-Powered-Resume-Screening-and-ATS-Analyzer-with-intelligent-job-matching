@@ -1,0 +1,56 @@
+.job-box {
+    margin-top: 30px;
+    background: #1b2530;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.job-box h2 {
+    margin-top: 0;
+}
+
+.job-box p {
+    color: #999;
+}
+
+.job-box textarea {
+    width: 100%;
+    min-height: 250px;
+    padding: 15px;
+    margin-top: 15px;
+    box-sizing: border-box;
+
+    background: #121921;
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+
+    resize: vertical;
+}
+
+.job-box textarea:focus {
+    outline: none;
+    border-color: #e06952;
+}
+
+.analyze-button {
+    margin-top: 20px;
+    padding: 14px 30px;
+
+    background: #e06952;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.analyze-button:hover {
+    opacity: 0.85;
+}

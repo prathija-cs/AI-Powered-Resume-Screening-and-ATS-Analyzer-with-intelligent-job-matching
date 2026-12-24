@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ATS Analysis Results</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #121921;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: #1b2530;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title h1 {
+            font-size: 36px;
+        }
+
+        .title p {
+            color: #aaa;
+        }
+
+        .score-box {
+            background: #1b2530;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score {
+            font-size: 70px;
+            font-weight: bold;
+            color: #e06952;
+        }
+
+        .score-message {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .skills-box,
+        .feature-box {
+            background: #1b2530;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .skills-box h2,
+        .feature-box h2 {
+            margin-top: 0;
+        }
+
+        .matched {
+            color: #5dd39e;
+        }
+
+        .missing {
+            color: #ff7777;
+        }
+
+        .skill {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 8px;
+            background: #121921;
+        }
+
+        .missing-skill {
+            border-left: 4px solid #ff7777;
+            padding: 12px;
+            margin: 10px 0;
+            background: #121921;
+            border-radius: 8px;
+        }
+
+        .suggestion {
+            border-left: 4px solid #e06952;
+            padding: 15px;
+            margin: 12px 0;
+            background: #121921;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .suggestion strong {
+            color: #e06952;
+        }
+
+        .empty-message {
+            color: #aaa;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 40px auto;
+            padding: 14px 25px;
+            background: #e06952;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        .back-button:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 700px) {
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .score {
+                font-size: 55px;
+            }
+
+        }
+        
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🤖 AI Resume ATS Analyzer
+        </div>
+
+    </nav>
+
+
+    <div class="container">
+
+        <div class="title">
+
+            <h1>
+                📊 ATS Analysis Results
+            </h1>
+
+            <p>
+                Resume: {{ filename }}
+            </p>
+
+        </div>
+
+
+        <!-- ATS SCORE -->
+
+        <div class="score-box">
+
+            <h2>
+                Your ATS Score
+            </h2>
+
+            <div class="score">
+                {{ score }}%
+            </div>
+
+            {% if score >= 80 %}
+
+                <p class="score-message">
+                    🎉 Excellent match! Your resume is highly relevant to this job.
+                </p>
+
+            {% elif score >= 60 %}
+
+                <p class="score-message">
+                    👍 Good match! A few improvements can increase your ATS score.
+                </p>
+
+            {% else %}
+
+                <p class="score-message">
+                    💡 Your resume could be better tailored to this job description.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- MATCHED / MISSING SKILLS -->
+
+        <div class="skills-container">
+
+
+            <div class="skills-box">
+
+                <h2 class="matched">
+                    ✅ Matched Skills
+                </h2>
+
+                {% if matched_skills %}
+
+                    {% for skill in matched_skills %}
+
+                        <span class="skill">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-message">
+                        No matching skills found.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="skills-box">
+
+                <h2 class="missing">
+                    ❌ Missing Skills
+                </h2>
+
+                {% if missing_skills %}
+
+                    {% for skill in missing_skills %}
+
+                        <span class="skill">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-message">
+                        No missing skills!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- SKILL GAP ANALYSIS -->
+
+        <div class="feature-box">
+
+            <h2>
+                🎯 Skill Gap Analysis
+            </h2>
+
+            <p>
+                These skills were identified from the job description but
+                were not found in your resume.
+            </p>
+
+            {% if missing_skills %}
+
+                {% for skill in missing_skills %}
+
+                    <div class="missing-skill">
+
+                        <strong>
+                            {{ skill|title }}
+                        </strong>
+
+                        <br>
+
+                        <span>
+                            Consider adding this skill to your resume
+                            if you have relevant experience with it.
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    🎉 No significant skill gaps were identified.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- AI RESUME SUGGESTIONS -->
+
+        <div class="feature-box">
+
+            <h2>
+                🤖 AI Resume Suggestions
+            </h2>
+
+            {% if suggestions %}
+
+                {% for suggestion in suggestions %}
+
+                    <div class="suggestion">
+
+                        <strong>
+                            💡 Recommendation
+                        </strong>
+
+                        <br>
+
+                        {{ suggestion }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    No suggestions available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- JOB DESCRIPTION -->
+
+        <div class="feature-box">
+
+            <h2>
+                💼 Job Description Analysis
+            </h2>
+
+            <p>
+                The ATS system compared your resume against the
+                job description to identify relevant skills and gaps.
+            </p>
+
+            {% if job_description %}
+
+                <div class="suggestion">
+
+                    {{ job_description }}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-button"
+        >
+            ← Back to Dashboard
+        </a>
+        <a
+    href="/ai-features"
+    style="
+        display:inline-block;
+        margin-top:20px;
+        padding:12px 20px;
+        background:#c1604c;
+        color:rgb(255, 255, 255);
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+    "
+>
+    🧠 View AI-Powered Features
+</a>
+
+    </div>
+
+</body>
+
+</html>
